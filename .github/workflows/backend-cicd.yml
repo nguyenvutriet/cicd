@@ -7,10 +7,7 @@ on:
       - "backend/**"
       - ".github/workflows/backend-cicd.yml"
   pull_request:
-    branches: [main]
-    paths:
-      - "backend/**"
-      - ".github/workflows/backend-cicd.yml"
+    branches: [main] # khong loc paths: PR nao cung phai co ket qua check
   workflow_dispatch:
     inputs:
       image_tag:
@@ -46,6 +43,23 @@ jobs:
         run: |
           chmod +x mvnw
           ./mvnw -B test -Dtest='!StudentWebCoreApplicationTests' -Dsurefire.failIfNoSpecifiedTests=false
+
+  # Chi chay tren Pull Request: thu build Docker image, khong push
+  docker-check:
+    needs: test
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build image (khong push)
+        uses: docker/build-push-action@v7
+        with:
+          context: backend/student-web-core
+          push: false
+          cache-from: type=gha
 
   build-push:
     needs: test

@@ -7,10 +7,7 @@ on:
       - "frontend/**"
       - ".github/workflows/frontend-cicd.yml"
   pull_request:
-    branches: [main]
-    paths:
-      - "frontend/**"
-      - ".github/workflows/frontend-cicd.yml"
+    branches: [main] # khong loc paths: PR nao cung phai co ket qua check
   workflow_dispatch:
 
 permissions:
